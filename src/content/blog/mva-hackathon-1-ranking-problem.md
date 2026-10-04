@@ -1,5 +1,5 @@
 ---
-title: "A genome as a ranking problem"
+title: "A rare disease is a ranking problem"
 date: 2026-09-10
 description: "Part one of a series on the 2026 MVA hackathon: what the disease is, the biology you need to read a VCF, and what the task asks for."
 author: "Pablo Olivares"
@@ -337,7 +337,7 @@ The dataset itself is about 85 GB compressed, and the guidance is to budget 100â
 
 Four more posts, roughly in this order, published as the work reaches each stage rather than on a schedule:
 
-- **Post 2**: the standard pipeline for this problem (QC, align, call, annotate, prioritize), told as a data pipeline, with the DS analogues where they are exact and where they are only suggestive.
+- **Post 2**: variant prioritization from the VCF the organizers provide (annotate, filter, score, rank), told as a data pipeline, with the DS analogues where they are exact and where they are only suggestive.
 - **Post 3**: the same pipeline as a DAG: the engineering, the caching, the failure modes, and what the platform work I do for a living turns out to be worth here.
 - **Post 4**: the design space for the ranker and how I'm choosing within it: what I optimised for, and what I deliberately gave up.
 - **Post 5**: after 24 October, when the leaderboard freezes and the repository goes public: what I submitted, what happened, and what I would do differently.
