@@ -1,6 +1,17 @@
 {
     "projects": [
         {
+            "title": "mva-variant-prioritization",
+            "description": "A multi-criteria decision analysis tool for prioritizing molecular variants.",
+            "gitHubLink": "https://github.com/pab1s/mva-variant-prioritization",
+            "liveLink": "",
+            "image": "/projects/mva-variant-prioritization.jpeg",
+            "tags": [
+                "bioinformatics",
+                "decision-analysis"
+            ]
+        },
+        {
             "title": "pmmlruntime",
             "description": "A fast, modern PMML inference runtime written in Rust.",
             "gitHubLink": "https://github.com/pab1s/pmmlruntime",
