@@ -2,7 +2,7 @@
     "projects": [
         {
             "title": "mva-variant-prioritization",
-            "description": "A recommender system built for a hackathon to prioritize molecular variants.",
+            "description": "A computational pipeline for prioritizing disease-causing genetic variants from genomic and clinical data, developed for the 2026 MVA Rare Disease Hackathon.",
             "gitHubLink": "https://github.com/pab1s/mva-variant-prioritization",
             "liveLink": "",
             "image": "/projects/mva-variant-prioritization.jpeg",
