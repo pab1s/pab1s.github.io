@@ -1,5 +1,5 @@
 ---
-title: "The crisis of confidence in statistical purity"
+title: "Scores are not probabilities"
 date: 2025-11-19
 description: "Why state-of-the-art models are confidently wrong, and what calibration and conformal prediction do about it."
 author: "Pablo Olivares"

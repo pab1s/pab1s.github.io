@@ -1,5 +1,5 @@
 ---
-title: "Is statistical learning 'all we need'?"
+title: "Why overparameterized nets generalize"
 date: 2025-04-12
 description: "A deep dive into the foundations of machine learning and the enigma of deep learning generalization."
 author: "Pablo Olivares"

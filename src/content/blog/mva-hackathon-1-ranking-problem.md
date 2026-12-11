@@ -1,7 +1,7 @@
 ---
-title: "A rare disease is a ranking problem"
+title: "A rare disease as a learning problem"
 date: 2026-09-10
-description: "Part one of a series on the 2026 MVA hackathon: what the disease is, the biology you need to read a VCF, and what the task asks for."
+description: "Part one of three on the 2026 MVA hackathon: what the disease is, the biology you need to read a VCF, and what the task asks for."
 author: "Pablo Olivares"
 tags: ["mva-hackathon", "genomics", "rare-disease", "variant-prioritization", "ranking"]
 categories: ["MVA Hackathon"]
@@ -13,7 +13,7 @@ In August 2026 Sage Bionetworks and the MVA Society opened a hackathon built on 
 
 I entered because of one half of that task. I will never be the person who reads mechanism off a karyotype. But I do know how to take five million unlabeled candidates, decide what a good ordering of them looks like, and build the pipeline that produces one. That is the job, and it's the one I have.
 
-This post is the first in a series that runs from the biology I half-remember from school to whatever I submit on 24 October, and it is written for data scientists and ML engineers with no bioinformatics background. The most interesting thing I've found so far is this: the problem is a ranking problem.
+This post is the first in a series that will follow the work as it takes shape, from the biology I half-remember from school toward a submission in whatever form it ends up taking, and it is written for data scientists and ML engineers with no bioinformatics background. The most interesting thing I've found so far is this: the problem is a learning problem, specifically a ranking problem.
 
 Four constraints before anything else:
 
@@ -233,7 +233,7 @@ The last clause is the case from the biology section: the answer is a set of two
 
 Incidental and secondary findings are explicitly welcome and do not hurt the automated score.
 
-Track 2 asks you to characterise the mechanism and propose already approved drugs as follow-up hypotheses, judged by an expert panel on rigour, impact, innovation, and scalability, with one submission and a three-minute video. I may write about that track later in the series.
+Track 2 asks you to characterise the mechanism and propose already approved drugs as follow-up hypotheses, judged by an expert panel on rigour, impact, innovation, and scalability, with one submission and a three-minute video. This series stays on Track 1.
 
 <figure class="ml-fig" aria-label="Rank Points as a function of the true variant's rank">
   <svg viewBox="0 0 560 230" role="img" aria-labelledby="rp-t rp-d">
@@ -331,17 +331,13 @@ Note what the dataset hands you: the raw reads and a precomputed call set. You r
 
 The third artifact is the phenotype. Alongside the genome is a clinical description of the child, mapped by the organisers into **HPO**, the Human Phenotype Ontology: a controlled vocabulary of clinical findings, each with an ID. I am not going to list this child's terms in public, but the shape matters: instead of free text you get standardised tags. That is what turns "could this variant plausibly explain this presentation?" into a join rather than a vibe, and it is the closest thing to supervision you get.
 
-The dataset itself is about 85 GB compressed, and the guidance is to budget 100–150 GB for caches and intermediates. My working directory is at 158 GB: reads, the reference, the call set, and a 20 GB annotation cache. This is not a laptop project. Post three is partly about the engineering that fact forces on you.
+The dataset itself is about 85 GB compressed, and the guidance is to budget 100–150 GB for caches and intermediates. My working directory is at 158 GB: reads, the reference, the call set, and a 20 GB annotation cache. This is not a laptop project. Post three is partly about the engineering that fact forces on you, and partly about deciding how to rank whatever survives the pipeline.
 
 ### What comes next
 
-Four more posts, roughly in this order, published as the work reaches each stage rather than on a schedule:
+Roughly in this order, as the work reaches each stage:
 
-- **Post 2**: variant prioritization from the VCF the organizers provide (annotate, filter, score, rank), told as a data pipeline, with the DS analogues where they are exact and where they are only suggestive.
-- **Post 3**: the same pipeline as a DAG: the engineering, the caching, the failure modes, and what the platform work I do for a living turns out to be worth here.
-- **Post 4**: the design space for the ranker and how I'm choosing within it: what I optimised for, and what I deliberately gave up.
-- **Post 5**: after 24 October, when the leaderboard freezes and the repository goes public: what I submitted, what happened, and what I would do differently.
+- **Post 2**: how variant prioritization is done today, from VCF to shortlist.
+- **Post 3**: deciding how whatever survives that pipeline should actually be ranked and scored: what to optimise for, what I will deliberately give up, and how I would know whether any of it works.
 
-If you are a data scientist and you read this thinking you couldn't do that, the next four posts are the argument that you could. You already have the ranking, calibration, and pipeline skills; the remaining work is reading.
-
-If you want the material that made this legible to me before post two arrives: [learngenomics.dev](https://learngenomics.dev/) is the place to start, and the [hackathon space](https://sagebio-rare-disease-real-kid-mva-hackathon-2026.hf.space/) has the official rules, which beat my summary of them every time.
+If you want the material that made this legible to me: [learngenomics.dev](https://learngenomics.dev/) is the place to start, and the [hackathon space](https://sagebio-rare-disease-real-kid-mva-hackathon-2026.hf.space/) has the official rules, which beat my summary of them every time.

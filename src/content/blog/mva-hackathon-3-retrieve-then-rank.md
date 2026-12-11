@@ -1,7 +1,7 @@
 ---
-title: "Turning variant prioritization into retrieval and ranking"
+title: "Learning to rank for variant prioritization"
 date: 2026-12-08
-description: "Part three of the MVA hackathon series: how I reframed variant prioritization as a machine-learning systems problem, built a benchmark from solved cases, and tested retrieval and ranking methods."
+description: "Part three of three on the MVA hackathon: how I reframed variant prioritization as a machine-learning systems problem, built a benchmark from solved cases, and tested retrieval and ranking methods."
 author: "Pablo Olivares"
 tags: ["mva-hackathon", "genomics", "information-retrieval", "learning-to-rank", "variant-prioritization"]
 categories: ["MVA Hackathon"]
@@ -212,5 +212,7 @@ No model leads on every metric. ListNet has the highest NDCG@10, while XGBoost h
 6. **Audit phenotype coverage.** The challenge query includes findings that need to be distinguished by source, such as patient findings and family history. I also found that Resnik BMA divided by the weight of matched HPO terms only. That let a gene with one matching term receive a perfect score. I changed the denominator to include every query term and retrained. Test NDCG@10 moved from 0.9460 to 0.9441, with a paired 95% confidence interval from -0.0042 to 0.0004. The score change is inconclusive, but the corrected formula reflects query coverage. The next test is query-normalized Jaccard: dividing overlap by the number of query terms measures how much of the patient's phenotype a gene explains without penalizing genes for having larger HPO annotations.
 
 The design at the end of these experiments is a two-stage system: high-recall candidate generation, CatBoost YetiRank over 21 features, and isotonic calibration. The benchmark measures retrieval recall, ranking quality, and score calibration separately. My next iteration starts with the clinical query: preserve where each term came from and measure coverage across the full set of symptoms.
+
+This closes the series: from reading a VCF, to building the pipeline, to measuring retrieval and ranking separately.
 
 The code, benchmark reports, and experiment scripts are in [pab1s/mva-variant-prioritization](https://github.com/pab1s/mva-variant-prioritization).

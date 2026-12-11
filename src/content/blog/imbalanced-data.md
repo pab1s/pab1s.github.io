@@ -1,5 +1,5 @@
 ---
-title: "When data doesn't play fair"
+title: "Learning from imbalanced data"
 date: 2025-07-23
 description: "When 99.9% accuracy means nothing: fraud, rare diseases, and learning from lopsided data."
 author: "Pablo Olivares"

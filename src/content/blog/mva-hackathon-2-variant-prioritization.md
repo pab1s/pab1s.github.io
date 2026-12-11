@@ -1,7 +1,7 @@
 ---
-title: "From five million variants to ten candidates"
+title: "How to build a variant prioritization pipeline"
 date: 2026-09-14
-description: "Part two of a series on the 2026 MVA hackathon: what the prioritization pipeline does to the VCF, one invented row followed through every gate, and why the filters set the ceiling."
+description: "Part two of three on the 2026 MVA hackathon: what the prioritization pipeline does to the VCF, one invented row followed through every gate, and why the filters set the ceiling."
 author: "Pablo Olivares"
 tags: ["mva-hackathon", "genomics", "pipelines", "variant-prioritization", "ranking"]
 categories: ["MVA Hackathon"]
@@ -207,4 +207,4 @@ return top(ranked, 10)
 
 The final merge has to satisfy two metrics at once, and they want different things. Rank Points cares only about the order of the top ten. F-max thresholds the raw scores across the *whole* list. Take a monotone transform of the scores and the top-ten order is untouched, so the rank-2 slot in Fig. 7 stays exactly where it is and Rank Points does not move at all, while the rescaled scores can put the F-max threshold in a very different place. That is why LIRICAL's calibrated probabilities and a rescaled Exomiser score can produce the same top ten and still behave completely differently under F-max. The last step is therefore a ranking problem and a calibration problem at the same time, and the pipeline has to get both right.
 
-Put together, the shape is the familiar one: a brutal rules-based first stage whose recall caps everything after it, then a ranker that blends frozen pretrained scores with a retrieval-style match to the symptoms, evaluated on ordering and on calibration at once. That is variant prioritization, and it is the system I am building on.
+Put together, the shape is the familiar one: a brutal rules-based first stage whose recall caps everything after it, then a ranker that blends frozen pretrained scores with a retrieval-style match to the symptoms, evaluated on ordering and on calibration at once. That is variant prioritization, and it is the system I turn into a learning-to-rank problem in part three.
