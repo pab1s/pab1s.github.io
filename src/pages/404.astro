@@ -40,9 +40,10 @@ import SiteFooter from "../components/SiteFooter.astro";
       display: flex;
       flex-direction: column;
       min-height: 100dvh;
-      margin: calc(-1 * (64px + var(--space-8))) calc(-1 * var(--gutter))
-        calc(-1 * var(--space-6));
-      padding: calc(64px + var(--space-8)) var(--gutter) var(--space-6);
+      margin: calc(-1 * (64px + var(--space-8) + env(safe-area-inset-top, 0px)))
+        calc(-1 * var(--gutter)) calc(-1 * var(--space-6));
+      padding: calc(64px + var(--space-8) + env(safe-area-inset-top, 0px))
+        var(--gutter) var(--space-6);
     }
 
     .missing-sheet {

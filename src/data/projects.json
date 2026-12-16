@@ -5,45 +5,49 @@
             "description": "A computational pipeline for prioritizing disease-causing genetic variants from genomic and clinical data, developed for the 2026 MVA Rare Disease Hackathon.",
             "gitHubLink": "https://github.com/pab1s/mva-variant-prioritization",
             "liveLink": "",
-            "image": "/projects/mva-variant-prioritization.jpeg",
+            "image": "/projects/mva-variant-prioritization-800w.webp",
             "tags": [
                 "bioinformatics",
                 "recsys",
                 "machine-learning"
-            ]
+            ],
+            "imageSrcSet": "/projects/mva-variant-prioritization-480w.webp 480w, /projects/mva-variant-prioritization-800w.webp 800w"
         },
         {
             "title": "pmmlruntime",
             "description": "A fast, modern PMML inference runtime written in Rust.",
             "gitHubLink": "https://github.com/pab1s/pmmlruntime",
             "liveLink": "",
-            "image": "/projects/pmmlruntime.webp",
+            "image": "/projects/pmmlruntime-800w.webp",
             "tags": [
                 "machine-learning",
                 "inference-optimization"
-            ]
+            ],
+            "imageSrcSet": "/projects/pmmlruntime-480w.webp 480w, /projects/pmmlruntime-800w.webp 800w"
         },
         {
             "title": "tda-nn-analysis",
             "description": "A collection of experiments that use persistent homology and topological data analysis to study how knowledge transfers across CNN architectures and optimization landscapes.",
             "gitHubLink": "https://github.com/pab1s/tda-nn-analysis",
             "liveLink": "",
-            "image": "/projects/tda-nn-analysis.webp",
+            "image": "/projects/tda-nn-analysis-646w.webp",
             "tags": [
                 "deep-learning",
                 "machine-learning"
-            ]
+            ],
+            "imageSrcSet": "/projects/tda-nn-analysis-480w.webp 480w, /projects/tda-nn-analysis-646w.webp 646w"
         },
         {
             "title": "granada-parking-segmentation",
             "description": "Deep segmentation models applied to aerial imagery for detecting parked vehicles across Granada, comparing U-Net, PSPNet and DeepLab v3+.",
             "gitHubLink": "https://github.com/pab1s/granada-parking-segmentation",
             "liveLink": "",
-            "image": "/projects/granada-parking-segmentation.webp",
+            "image": "/projects/granada-parking-segmentation-683w.webp",
             "tags": [
                 "computer-vision",
                 "deep-learning"
-            ]
+            ],
+            "imageSrcSet": "/projects/granada-parking-segmentation-480w.webp 480w, /projects/granada-parking-segmentation-683w.webp 683w"
         }
     ]
 }

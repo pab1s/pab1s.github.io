@@ -37,6 +37,7 @@ const featured = projectsData.projects.slice(0, 3);
             title={proj.title}
             description={proj.description}
             image={proj.image}
+            imageSrcSet={proj.imageSrcSet}
             tags={proj.tags}
             gitHubLink={proj.gitHubLink}
             liveLink={proj.liveLink}
@@ -112,7 +113,9 @@ const featured = projectsData.projects.slice(0, 3);
 
   .featured-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* Intrinsic columns: cards reflow by available width (3 → 2 → 1)
+       instead of holding 3 cramped columns until a 640px cliff. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
     gap: 1.25rem;
   }
 
@@ -179,11 +182,20 @@ const featured = projectsData.projects.slice(0, 3);
   }
 
   @media (max-width: 640px) {
-    .featured-grid {
-      grid-template-columns: 1fr;
-    }
     .index-note-tag {
       display: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .featured-more {
+      min-height: 44px;
+    }
+
+    .index-note-row {
+      min-height: 44px;
+      padding-top: 0.7rem;
+      padding-bottom: 0.7rem;
     }
   }
 </style>

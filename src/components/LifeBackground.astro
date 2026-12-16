@@ -35,8 +35,12 @@
   .life-background {
     position: fixed;
     inset: 0;
-    width: 100vw;
+    /* 100% of the containing block (= viewport here), not 100vw, which
+       includes the scrollbar width and can force horizontal overflow.
+       dvh tracks the mobile URL bar instead of jumping with vh. */
+    width: 100%;
     height: 100vh;
+    height: 100dvh;
     z-index: 0;
     pointer-events: none;
   }
@@ -65,7 +69,13 @@
     var OWN_GRID = window.matchMedia("(pointer: coarse)").matches;
     if (OWN_GRID) document.documentElement.classList.add("life-owns-grid");
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    /* Touch devices get one static frame (same as reduced-motion):
+       repainting the full canvas every 125ms costs battery and scroll
+       smoothness on phones, where the grid — not the animation — is the point. */
+    if (
+      OWN_GRID ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       seedAndDrawOnce();
       return;
     }
@@ -214,7 +224,12 @@
     draw();
     start();
 
+    var lastWidth = window.innerWidth;
     window.addEventListener("resize", function () {
+      /* Mobile URL-bar show/hide fires resize with height-only changes;
+         re-seeding on every scroll tick would visibly reset the field. */
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
       resize();
       seed();
       draw();

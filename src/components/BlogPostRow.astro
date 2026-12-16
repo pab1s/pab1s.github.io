@@ -110,6 +110,13 @@ const dateStr = formatDate(date);
     overflow: hidden;
   }
 
+  @media (pointer: coarse) {
+    .blog-post-title a {
+      display: inline-block;
+      padding: 0.35rem 0;
+    }
+  }
+
   @media (max-width: 640px) {
     .blog-post-row {
       grid-template-columns: 1fr;

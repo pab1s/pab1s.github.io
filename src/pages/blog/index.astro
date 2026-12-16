@@ -12,7 +12,7 @@ const posts = (await getCollection("blog"))
   .map((post) => ({ ...post, readTime: calculateReadTime(post.body) }));
 ---
 
-<BaseLayout title="Blog" description="Posts on ML, math, and the art of data alchemy." usesKatex={true}>
+<BaseLayout title="Blog" description="Posts on ML, math, and the art of data alchemy.">
   <WorkshopNav currentPath={Astro.url.pathname} />
 
   <header class="section-hero">
