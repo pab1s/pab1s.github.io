@@ -1,6 +1,18 @@
 {
     "projects": [
         {
+            "title": "techstack",
+            "description": "Every company engineering blog (Uber, Netflix, Meta, Airbnb, Google, Spotify...) in one calm reading room, ranked by real Hacker News discussion.",
+            "gitHubLink": "https://github.com/pab1s/techstack",
+            "liveLink": "https://techstack-sooty.vercel.app",
+            "image": "/projects/techstack-800w.webp",
+            "tags": [
+                "web-development",
+                "nextjs"
+            ],
+            "imageSrcSet": "/projects/techstack-480w.webp 480w, /projects/techstack-800w.webp 800w"
+        },
+        {
             "title": "mva-variant-prioritization",
             "description": "A computational pipeline for prioritizing disease-causing genetic variants from genomic and clinical data, developed for the 2026 MVA Rare Disease Hackathon.",
             "gitHubLink": "https://github.com/pab1s/mva-variant-prioritization",
