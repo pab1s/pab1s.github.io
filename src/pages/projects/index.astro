@@ -46,6 +46,7 @@ const allTags = Array.from(tagCounts.entries())
             title={proj.title}
             description={proj.description}
             image={proj.image}
+            imageSrcSet={proj.imageSrcSet}
             tags={proj.tags}
             gitHubLink={proj.gitHubLink}
             liveLink={proj.liveLink || undefined}
@@ -94,6 +95,13 @@ const allTags = Array.from(tagCounts.entries())
     border-color: transparent;
     color: var(--ink);
     box-shadow: none;
+  }
+
+  @media (pointer: coarse) {
+    .filter-btn {
+      min-height: 44px;
+      padding: 0.6rem 1rem;
+    }
   }
 
   .projects-empty {

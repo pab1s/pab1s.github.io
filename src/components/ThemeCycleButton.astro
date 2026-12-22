@@ -98,4 +98,11 @@ const { ariaLabel = "Toggle light or dark theme" } = Astro.props;
   html[data-theme="light"] .theme-cycle-svg--sun {
     display: none;
   }
+
+  @media (pointer: coarse) {
+    .theme-cycle-btn {
+      width: 44px;
+      height: 44px;
+    }
+  }
 </style>

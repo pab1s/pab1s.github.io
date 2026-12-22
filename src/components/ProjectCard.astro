@@ -5,19 +5,28 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  imageSrcSet?: string;
   tags?: string[];
   gitHubLink: string;
   liveLink?: string;
 }
 
-const { title, description, image, tags, gitHubLink, liveLink } = Astro.props;
+const { title, description, image, imageSrcSet, tags, gitHubLink, liveLink } =
+  Astro.props;
 ---
 
 <SpotlightCard class="project-card">
   {
     image ? (
       <div slot="image" class="project-image-wrap">
-        <img src={image} alt={title} loading="lazy" />
+        <img
+          src={image}
+          srcset={imageSrcSet}
+          sizes="(max-width: 640px) calc(100vw - 2rem), 352px"
+          alt={title}
+          loading="lazy"
+          decoding="async"
+        />
       </div>
     ) : null
   }

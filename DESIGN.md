@@ -300,6 +300,8 @@ Page background is a dotted grid (radial dots, 16px pitch) over canvas. No cover
 
 Touch targets keep 44px minimum on nav/menu/buttons. Rows collapse by hiding the tag, never by shrinking type.
 
+Fluid-first refinements (2026-12): the gutter is `clamp(16px, 4vw, 24px)` instead of a 640px step; card grids use intrinsic `minmax(min(100%, …), 1fr)` columns instead of breakpoint cliffs; the 44px floor applies under `@media (pointer: coarse)` so fine-pointer rendering stays compact; `viewport-fit=cover` pairs with `env(safe-area-inset-*)` padding on the nav and page wrap; wide prose tables and display math scroll inside their own box; the Game of Life background is one static frame on coarse pointers (live on fine pointers) and ignores height-only resizes from mobile URL bars. Root font-size is never inflated on mobile — fluid `clamp()` type handles sizing.
+
 ## Iteration Guide
 
 1. New surfaces start flat with a hairline rule, not a box.

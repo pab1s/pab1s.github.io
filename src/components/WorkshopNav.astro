@@ -161,10 +161,12 @@ const navItems = siteConfig.nav;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 64px;
+    height: calc(64px + env(safe-area-inset-top, 0px));
     max-width: var(--container);
     margin: 0 auto;
     padding: 0 var(--gutter);
+    padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
     gap: 1rem;
   }
 
@@ -340,6 +342,19 @@ const navItems = siteConfig.nav;
 
     .workshop-nav-menu-btn {
       display: flex;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .workshop-nav-link {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .workshop-nav-menu-btn {
+      width: 44px;
+      height: 44px;
     }
   }
 

@@ -175,6 +175,13 @@ import SocialIconRow from "./SocialIconRow.astro";
     }
   }
 
+  @media (pointer: coarse) {
+    .site-footer-aside :global(.social-icon-link) {
+      width: 44px;
+      height: 44px;
+    }
+  }
+
   @media (max-width: 640px) {
     .site-footer-inner {
       flex-direction: column;
