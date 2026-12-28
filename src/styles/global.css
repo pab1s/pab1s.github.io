@@ -21,9 +21,12 @@
   --space-16: var(--sp-section);
   --space-24: var(--sp-section-lg);
   --space-32: var(--sp-section-lg);
-  --container: 760px;
-  /* Fluid gutter: 16px on phones, 24px once the viewport can afford it — no breakpoint needed. */
-  --gutter: clamp(16px, 4vw, 24px);
+  /* Andy Arditi-style measure: 780px outer column, 35px gutters, 710px text
+     (border-box, so text width = container − 2×gutter at desktop widths). */
+  --container: 780px;
+  /* Fluid gutter: scales to Andy's 35px side padding once the viewport reaches
+     the container width, floors at 20px on phones — no breakpoint needed. */
+  --gutter: clamp(20px, 4.5vw, 35px);
   --radius-sm: var(--r-none);
   --radius-md: var(--r-none);
   --shadow-sm: none;
@@ -71,7 +74,7 @@ body {
   font-family: var(--font-body);
   /* rem, not px: respects the reader's root font-size; 1.125rem = 18px at the default base. */
   font-size: 1.125rem;
-  line-height: 1.62;
+  line-height: 1.65;
   color: var(--ink);
   background-color: var(--canvas);
   background-image: radial-gradient(var(--paper-dot) 1px, transparent 1px);
@@ -304,8 +307,10 @@ pre code {
 }
 
 .prose {
-  font-size: 1.1rem;
-  line-height: 1.72;
+  /* Andy Arditi rhythm, in rem: 19px type, 1.7 leading, 0.01em tracking. */
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
   /* Long URLs/identifiers wrap instead of overflowing the measure. */
   overflow-wrap: break-word;
 }
@@ -314,53 +319,55 @@ pre code {
   margin-top: 0;
 }
 
+/* Heading gaps scale with the heading itself: 2em above, 1em below. */
 .prose h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-size: clamp(1.6rem, 3.4vw, 2.03rem);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.1;
   text-transform: none;
   color: var(--ink);
-  margin-top: var(--space-16);
-  margin-bottom: var(--space-4);
+  margin-top: 2em;
+  margin-bottom: 1em;
 }
 
 .prose h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  font-size: clamp(1.25rem, 2.8vw, 1.69rem);
   font-weight: 500;
   text-transform: none;
   letter-spacing: -0.02em;
   color: var(--ink);
-  margin-top: var(--space-12);
-  margin-bottom: var(--space-3);
+  margin-top: 2em;
+  margin-bottom: 1em;
 }
 
 .prose h4 {
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: clamp(1.15rem, 2.2vw, 1.35rem);
   font-weight: 500;
   text-transform: none;
   letter-spacing: -0.02em;
   color: var(--ink);
-  margin-top: var(--space-8);
-  margin-bottom: var(--space-2);
+  margin-top: 2em;
+  margin-bottom: 1em;
 }
 
 .prose p {
-  margin: 0 0 var(--space-6);
+  /* ~17.5px at 19px type on the reference site. */
+  margin: 0 0 0.92em;
   text-align: left;
   font-family: var(--font-body);
-  font-size: 1.05rem;
-  line-height: 1.65;
+  font-size: 1.1875rem;
+  line-height: 1.7;
   color: var(--ink);
 }
 
 .prose li {
   font-family: var(--font-body);
-  font-size: 1.05rem;
-  line-height: 1.65;
+  font-size: 1.1875rem;
+  line-height: 1.7;
   color: var(--ink);
 }
 
@@ -435,7 +442,7 @@ pre code {
 }
 
 .prose :where(ul, ol) {
-  margin: var(--space-6) 0;
+  margin: 0 0 0.92em;
   padding-left: 1.5em;
 }
 
