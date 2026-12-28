@@ -25,8 +25,8 @@
   --brand-green-deep: #00b86b;
   --line: var(--hairline);
   --line-strong: var(--hairline-strong);
-  --font-display: 'Newsreader', Georgia, serif;
-  --font-body: 'Newsreader', Georgia, serif;
+  --font-display: 'EB Garamond', Georgia, serif;
+  --font-body: 'EB Garamond', Georgia, serif;
   --font-mono: 'IBM Plex Mono', Menlo, monospace;
   --display-xl: 88px;
   --display-lg: 64px;

@@ -1,7 +1,7 @@
 ---
 version: beta
 name: pab1s-personal-blog
-description: "A plain, text-first personal blog in the Hacker News / Bay Area essay tradition: narrow reading measure, Newsreader serif for everything readable, IBM Plex Mono for all UI chrome, black-on-white with one electric green (#19e76e) used sparingly for highlights and link underlines. Solid hairline rules divide essay lists; a subtle dotted grid sits behind the page. No shadows, no hero art, no marketing chrome — name, bio, essay rows, footer."
+description: "A plain, text-first personal blog in the Hacker News / Bay Area essay tradition: narrow reading measure, EB Garamond serif for everything readable, IBM Plex Mono for all UI chrome, black-on-white with one electric green (#19e76e) used sparingly for highlights and link underlines. Solid hairline rules divide essay lists; a subtle dotted grid sits behind the page. No shadows, no hero art, no marketing chrome — name, bio, essay rows, footer."
 
 colors:
   primary: "#000000"
@@ -30,23 +30,29 @@ colors:
 
 typography:
   hero:
-    fontFamily: "Newsreader, Georgia, serif"
+    fontFamily: "EB Garamond, Georgia, serif"
     fontSize: clamp(1.75rem, 4vw, 2.25rem)
     fontWeight: 600
     lineHeight: 1.1
     letterSpacing: "-0.02em"
   section-head:
-    fontFamily: "Newsreader, Georgia, serif"
+    fontFamily: "EB Garamond, Georgia, serif"
     fontSize: clamp(1.35rem, 3vw, 1.75rem)
     fontWeight: 600
     lineHeight: 1.1
     letterSpacing: "-0.02em"
   body:
-    fontFamily: "Newsreader, Georgia, serif"
+    fontFamily: "EB Garamond, Georgia, serif"
     fontSize: 1.05rem
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "normal"
+  prose:
+    fontFamily: "EB Garamond, Georgia, serif"
+    fontSize: 1.1875rem
+    fontWeight: 400
+    lineHeight: 1.7
+    letterSpacing: "0.01em"
   meta:
     fontFamily: "'IBM Plex Mono', Menlo, monospace"
     fontSize: 0.8rem
@@ -74,7 +80,7 @@ spacing:
   xxxl: 48px
   section: 56px
   section-lg: 64px
-  measure: 760px
+  measure: 780px
   dot-grid: 16px
 
 components:
@@ -156,13 +162,13 @@ components:
 
 ## Overview
 
-A personal blog page in the plain essay tradition: one narrow reading column (`{spacing.measure}` — 760px), serif reading text, mono interface chrome, black-on-white with a single electric green (`{colors.brand-green}` — #19e76e) used sparingly. The landing is a name, a tagline, two sentences of bio, social links, then dated essay rows — no avatar, no hero art, no announcement bar, no status ticker, no lab-code kickers (`SEC_01`, `DOC_001` and friends are gone).
+A personal blog page in the plain essay tradition: one reading column (`{spacing.measure}` — 780px outer, 710px text with 35px gutters), serif reading text, mono interface chrome, black-on-white with a single electric green (`{colors.brand-green}` — #19e76e) used sparingly. The landing is a name, a tagline, two sentences of bio, social links, then dated essay rows — no avatar, no hero art, no announcement bar, no status ticker, no lab-code kickers (`SEC_01`, `DOC_001` and friends are gone).
 
 Solid hairline rules (`{colors.hairline}` — #e5e7eb) divide sections and list rows; the page sits on a subtle dotted grid (`{colors.paper-dot}` at `{spacing.dot-grid}` — 16px). There are no shadows anywhere and square corners everywhere except pill tags. Dark mode keeps the same contract on near-black (`{colors.near-black}` — #0e0e0e) with white ink and the same green.
 
 **Key Characteristics:**
-- Two typefaces only: Newsreader serif for everything readable (headings, body, hero), IBM Plex Mono for all chrome (nav, tags, dates, labels, code, buttons).
-- Compact reading sizes: hero ~2rem, section heads ~1.5rem, body 1.05rem/1.6 — built for reading, not presenting.
+- Two typefaces only: EB Garamond serif for everything readable (headings, body, hero), IBM Plex Mono for all chrome (nav, tags, dates, labels, code, buttons).
+- Compact chrome sizes (hero ~2rem, section heads ~1.5rem, landing body 1.05rem/1.6), but essay prose set larger and looser (`{typography.prose}` — 1.1875rem/1.7, 0.01em tracking) with heading gaps of 2em above / 1em below, after Andy Arditi's post rhythm. Paragraphs sit 0.92em apart.
 - Essay rows (`{component.essay-row}`): serif title + dotted leader + mono tag, underline-on-hover. No cards on the landing.
 - Green is scarce: one hero highlight, link underlines, code accents. Never a surface, never a bar.
 - Dotted-grid page background, solid hairline dividers, zero shadows, zero gradients on chrome.
@@ -191,7 +197,7 @@ Solid hairline rules (`{colors.hairline}` — #e5e7eb) divide sections and list 
 ## Typography
 
 ### Font Families
-Two families, no exceptions: **Newsreader** (open Plantin/Caslon-style serif with optical sizing; the stand-in for the licensed Plantin that inspired this direction) for display + body, **IBM Plex Mono** for nav, tags, dates, labels, code, and buttons. There is no third family and no system-sans role.
+Two families, no exceptions: **EB Garamond** (traditional Garamond serif, variable 400–800 with true italics — the same face Andy Arditi's site sets its essays in) for display + body, **IBM Plex Mono** for nav, tags, dates, labels, code, and buttons. There is no third family and no system-sans role.
 
 ### Hierarchy
 
@@ -199,24 +205,25 @@ Two families, no exceptions: **Newsreader** (open Plantin/Caslon-style serif wit
 |---|---|---|---|---|
 | `{typography.hero}` | clamp(1.75rem, 4vw, 2.25rem) | 600 | 1.1 | Landing name |
 | `{typography.section-head}` | clamp(1.35rem, 3vw, 1.75rem) | 600 | 1.1 | Section titles, post titles in lists |
-| `{typography.body}` | 1.05rem | 400 | 1.6 | Hero bio, paragraphs, list titles, running text |
+| `{typography.body}` | 1.05rem | 400 | 1.6 | Hero bio, list titles, landing running text |
+| `{typography.prose}` | 1.1875rem | 400 | 1.7 | Essay/post body text only |
 | `{typography.meta}` | 0.8rem | 400 | 1.5 | Nav, tags, dates, table heads, buttons, footer |
 
 ### Principles
-Hierarchy comes from size and weight inside one serif, never from mixing faces. Body stays near 1rem — this is a reading site, not a deck. Mono chrome stays small (≤0.8rem) and quiet. Sentence case everywhere; no uppercase display type, no letter-spacing games on headings.
+Hierarchy comes from size and weight inside one serif, never from mixing faces. Landing body stays near 1rem; essay prose runs larger (1.1875rem/1.7) because long-form reading is the point there — still not deck sizes. Mono chrome stays small (≤0.8rem) and quiet. Sentence case everywhere; no uppercase display type, no letter-spacing games on headings.
 
 ## Layout
 
 ### Spacing System
-Same 4px-base scale as before (`{spacing.xxs}` 4px … `{spacing.section-lg}` 64px), plus `{spacing.measure}` 760px (the single content column) and `{spacing.dot-grid}` 16px (background dot pitch).
+Same 4px-base scale as before (`{spacing.xxs}` 4px … `{spacing.section-lg}` 64px), plus `{spacing.measure}` 780px (the single content column; 710px of text once the 35px gutters are subtracted) and `{spacing.dot-grid}` 16px (background dot pitch). The gutter is fluid — `clamp(20px, 4.5vw, 35px)` — reaching the full 35px exactly when the viewport reaches the container width.
 
 ### Grid & Container
-- **One column** (`{spacing.measure}` — 760px, centered): landing, notes, posts, projects, resume, search, 404. The projects filter grid is the only multi-column element and it collapses to one column inside the measure.
+- **One column** (`{spacing.measure}` — 780px outer / 710px text, centered): landing, notes, posts, projects, resume, search, 404. Posts take the full text measure (no narrower ch cap). The projects filter grid is the only multi-column element and it collapses to one column inside the measure.
 - **Landing order:** plain hero (name → tagline → bio → socials) → experiments list → notes list → dossier/search list → footer. No sidebars, no hero art, no ticker.
 - **Dividers, not boxes:** sections separated by `1px solid {colors.hairline}` rules; list rows separated the same way. Cards appear only on the projects page, flat with hairline borders.
 
 ### Whitespace Philosophy
-Tight and even: sections breathe through list padding (14px rows) and 2–3rem section gaps, not through large panels. The dotted background gives texture so the whitespace doesn't feel empty.
+Tight chrome, loose essays: landing sections breathe through list padding (14px rows) and 2–3rem section gaps, while post prose breathes through 1.7 leading, 0.92em paragraph gaps, and 2em/1em heading gaps. The dotted background gives texture so the whitespace doesn't feel empty.
 
 ## Elevation & Depth
 
@@ -265,7 +272,7 @@ Page background is a dotted grid (radial dots, 16px pitch) over canvas. No cover
 
 **`section-head`** — Serif section title + plain “All →” link with green-underline hover.
 
-**`prose-block`** — Post body: Newsreader 1.05rem/1.65, serif h2 at section-head size, green 3px link underlines, mint code, hairline tables and rules.
+**`prose-block`** — Post body: EB Garamond `{typography.prose}` (1.1875rem/1.7, 0.01em), serif h2 2.03rem / h3 1.69rem / h4 1.35rem with 2em-above / 1em-below gaps, post title 2.7rem/1.2, green 3px link underlines, mint code, hairline tables and rules.
 
 **`highlight-marker`** — Inline green background, near-black text, 0 4px padding. One per hero, occasionally in headings. The only inline green fill allowed.
 
@@ -276,8 +283,8 @@ Page background is a dotted grid (radial dots, 16px pitch) over canvas. No cover
 ## Do's and Don'ts
 
 ### Do
-- Keep two typefaces: Newsreader for reading, IBM Plex Mono for chrome.
-- Keep the measure at 760px and the dotted 16px background.
+- Keep two typefaces: EB Garamond for reading, IBM Plex Mono for chrome.
+- Keep the measure at 780px outer / 710px text (35px gutters) and the dotted 16px background.
 - Keep borders `1px solid` hairline; keep corners square except pills.
 - Keep green scarce: highlight, underlines, tiny accents.
 - Write headings in sentence case.
@@ -287,7 +294,7 @@ Page background is a dotted grid (radial dots, 16px pitch) over canvas. No cover
 - Don't reintroduce a third typeface, an announcement bar, hero art, avatars-as-chrome, or lab-code kickers.
 - Don't use dashed/dotted border styles, shadows, or gradients on chrome.
 - Don't paint green surfaces or add a second accent color.
-- Don't widen the measure or blow body type back up to deck sizes.
+- Don't widen the measure beyond 780px outer, or blow landing type back up to deck sizes (essay prose at 1.1875rem is the ceiling).
 - Don't set display type without the serif — grotesks are out of this system.
 
 ## Responsive Behavior
@@ -296,11 +303,11 @@ Page background is a dotted grid (radial dots, 16px pitch) over canvas. No cover
 |---|---|---|
 | Mobile | < 640px | Single column (already single); tags hide in rows; hero tightens; nav collapses to menu button |
 | Tablet | 640–900px | Measure holds; projects filter wraps |
-| Desktop | > 900px | 760px centered column; nothing stretches |
+| Desktop | > 900px | 780px centered column (710px text); nothing stretches |
 
 Touch targets keep 44px minimum on nav/menu/buttons. Rows collapse by hiding the tag, never by shrinking type.
 
-Fluid-first refinements (2026-12): the gutter is `clamp(16px, 4vw, 24px)` instead of a 640px step; card grids use intrinsic `minmax(min(100%, …), 1fr)` columns instead of breakpoint cliffs; the 44px floor applies under `@media (pointer: coarse)` so fine-pointer rendering stays compact; `viewport-fit=cover` pairs with `env(safe-area-inset-*)` padding on the nav and page wrap; wide prose tables and display math scroll inside their own box; the Game of Life background is one static frame on coarse pointers (live on fine pointers) and ignores height-only resizes from mobile URL bars. Root font-size is never inflated on mobile — fluid `clamp()` type handles sizing.
+Fluid-first refinements (2026-12): the gutter is `clamp(20px, 4.5vw, 35px)` instead of a 640px step; card grids use intrinsic `minmax(min(100%, …), 1fr)` columns instead of breakpoint cliffs; the 44px floor applies under `@media (pointer: coarse)` so fine-pointer rendering stays compact; `viewport-fit=cover` pairs with `env(safe-area-inset-*)` padding on the nav and page wrap; wide prose tables and display math scroll inside their own box; the Game of Life background is one static frame on coarse pointers (live on fine pointers) and ignores height-only resizes from mobile URL bars. Root font-size is never inflated on mobile — fluid `clamp()` type handles sizing.
 
 ## Iteration Guide
 

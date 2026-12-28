@@ -118,15 +118,16 @@ const usesKatex = post.body?.includes("$") ?? false;
     /* Query container for in-post figures (.ml-cols in global.css).
        Safe here: no fixed-position descendants inside an article. */
     container-type: inline-size;
-    max-width: 65ch;
     margin: 0 auto;
-    /* Inline padding comes from .page-wrap's gutter — nesting a second
-       1.5rem here stole 48px (~13% of a phone) from the measure. */
+    /* No narrower cap: the measure is .page-wrap's --container minus its
+       35px gutters (710px text at desktop), matching the reference rhythm.
+       Inline padding comes from that gutter — nesting a second padding
+       here stole width from phones. */
     padding: 3rem 0 5rem;
   }
 
   .post-masthead {
-    margin-bottom: 3rem;
+    margin-bottom: 3.5rem;
   }
 
   .post-meta-row {
@@ -148,20 +149,20 @@ const usesKatex = post.body?.includes("$") ?? false;
   .post-title {
     margin: 1rem 0 0.75rem;
     font-family: var(--font-display);
-    /* One fluid size everywhere — the old mobile override (up to 2.4rem)
-       made titles larger on phones than on desktops (max 2rem). */
-    font-size: clamp(1.75rem, 4vw, 2.25rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1;
+    /* Reference size (43.2px at desktop) as a fluid clamp — one size
+       everywhere, no larger-on-phone override. */
+    font-size: clamp(2rem, 5vw, 2.7rem);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
     color: var(--ink);
   }
 
   .post-subtitle {
     font-family: var(--font-body);
     font-style: italic;
-    font-size: 1.05rem;
-    line-height: 1.6;
+    font-size: 1.1875rem;
+    line-height: 1.7;
     color: var(--ink-muted);
     margin: 0;
     max-width: 55ch;
